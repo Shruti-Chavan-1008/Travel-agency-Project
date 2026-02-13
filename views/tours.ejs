@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <nav><a href="/">Home</a></nav>
+
+  <% if (tours && tours.length) { %>
+    <div class="container">
+      <% tours.forEach(t => { %>
+        <div class="card">
+          <h2><%= t.name %></h2>
+          <p><strong>Price:</strong> ₹<%= t.price %></p>
+          <p><%= t.description || '' %></p>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>No tours available.</p>
+  <% } %>
+</body>
+</html>

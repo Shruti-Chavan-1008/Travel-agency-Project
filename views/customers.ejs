@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Customers</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+  
+    <h1>Customers</h1>
+  
+  <% if (customers.length > 0) { %>
+    <table  style="border: 1;" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Action</th>
+      </tr>
+      <% customers.forEach(cust => { %>
+        <tr>
+          <td><%= cust.name %></td>
+          <td><%= cust.email %></td>
+          <!-- ✅ Check which column exists in your DB -->
+          <td><%= cust.contact || cust.contact_no|| cust.phone %></td>
+
+          <td>
+            <form action="/customers/delete" method="POST" style="display:inline;">
+              <input type="hidden" name="id" value="<%= cust.id %>">
+              <button type="submit" style="background-color:#f44336; color:white; border:none; padding:6px 10px; border-radius:5px; cursor:pointer;"
+                onclick="return confirm('Are you sure you want to delete this customer?');">
+                🗑 Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } else { %>
+    <p>No customers found.</p>
+  <% } %>
+
+  <div style="margin-top:20px;">
+    <a href="/"><button>Home</button></a>
+  </div>
+</body>
+</html>
+

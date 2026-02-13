@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <nav><a href="/">Home</a></nav>
+
+  <form action="/bookings/add" method="POST">
+    <label>Customer</label>
+    <select name="customer_id" required>
+      <% if (customers && customers.length) { %>
+        <% customers.forEach(c => { %>
+          <option value="<%= c.id %>"><%= c.name %> - <%= c.email %></option>
+        <% }) %>
+      <% } else { %>
+        <option value="">No customers available</option>
+      <% } %>
+    </select>
+
+    <label>Tour</label>
+    <select name="tour_id" required>
+      <% if (tours && tours.length) { %>
+        <% tours.forEach(t => { %>
+          <option value="<%= t.id %>"><%= t.name %> - ₹<%= t.price %></option>
+        <% }) %>
+      <% } else { %>
+        <option value="">No tours available</option>
+      <% } %>
+    </select>
+
+    <label>Pickup Point</label>
+    <input type="text" name="pickup_point" required>
+
+    <label>Payment Method</label>
+    <select name="payment_method" required>
+      <option>Cash</option>
+      <option>Card</option>
+      <option>Online</option>
+    </select>
+
+    <label>Travel Date</label>
+    <input type="date" name="travel_date" required>
+
+    <button type="submit">Book Now</button>
+  </form>
+</body>
+</html>

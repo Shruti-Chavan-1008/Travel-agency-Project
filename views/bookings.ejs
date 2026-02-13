@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+  <nav><a href="/">Home</a> | <a href="/bookings/new">New Booking</a></nav>
+
+  <% if (bookings && bookings.length) { %>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Tour</th>
+        <th>Pickup</th>
+        <th>Payment</th>
+        <th>Date</th>
+      </tr>
+      <% bookings.forEach(b => { %>
+        <tr>
+          <td><%= b.id %></td>
+          <td><%= b.customer_name %></td>
+          <td><%= b.email %></td>
+          <td><%= b.contact_no %></td>
+          <td><%= b.tour_name %></td>
+          <td><%= b.pickup_point %></td>
+          <td><%= b.payment_method %></td>
+          <td><%= b.travel_date ? b.travel_date.toISOString().slice(0,10) : '' %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } else { %>
+    <p>No bookings yet.</p>
+  <% } %>
+</body>
+</html>
